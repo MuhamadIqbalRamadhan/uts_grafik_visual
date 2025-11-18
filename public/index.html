@@ -1,0 +1,101 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width,initial-scale=1"/>
+  <title>Dashboard MCSP — Final UI Modern</title>
+
+  <!-- Chart.js -->
+  <script src="https://cdn.jsdelivr.net/npm/chart.js"></script>
+
+  <link rel="stylesheet" href="style.css">
+</head>
+<body>
+  <header class="topbar">
+    <div class="brand">
+      <h1>Dashboard MCSP</h1>
+      <p class="muted">Monitoring Capaian Standar Pelayanan — NTB</p>
+    </div>
+
+    <div class="controls">
+      <label for="filterTahun">Filter Tahun</label>
+      <select id="filterTahun">
+        <option value="all">Semua Tahun</option>
+      </select>
+    </div>
+  </header>
+
+  <main class="container">
+    <section class="metrics">
+      <div class="metric glass">
+        <div class="m-title">Total Daerah</div>
+        <div class="m-value" id="totalDaerah">0</div>
+      </div>
+      <div class="metric glass">
+        <div class="m-title">Total Indikator</div>
+        <div class="m-value" id="totalIndikator">0</div>
+      </div>
+      <div class="metric glass">
+        <div class="m-title">Rata-rata Nilai</div>
+        <div class="m-value" id="avgNilai">0</div>
+      </div>
+    </section>
+
+    <section class="chart-grid">
+
+      <div class="card glass">
+        <h3>Rata-rata Nilai per Daerah</h3>
+        <canvas id="chartPerDaerah"></canvas>
+      </div>
+
+      <div class="card glass">
+        <h3>Rata-rata Nilai per Tahun</h3>
+        <canvas id="chartPerTahun"></canvas>
+      </div>
+
+      <div class="card glass">
+        <h3>Distribusi Kategori Nilai</h3>
+        <canvas id="chartKategori"></canvas>
+      </div>
+
+      <div class="card glass">
+        <h3>Top Sub-Indikator (Jumlah Kemunculan)</h3>
+        <canvas id="chartSubIndikator"></canvas>
+      </div>
+
+      <div class="card glass">
+        <h3>Profil Indikator — Contoh Daerah</h3>
+        <canvas id="chartRadar"></canvas>
+        <div class="small muted" id="radarLabel">Contoh: -</div>
+      </div>
+
+      <div class="card glass">
+        <h3>Distribusi Nilai (Donut)</h3>
+        <canvas id="chartDonut"></canvas>
+      </div>
+
+    </section>
+
+    <section class="table-card card glass">
+      <h3>Data Rekap (Preview)</h3>
+      <div class="table-wrap">
+        <table id="dataTable">
+          <thead>
+            <tr>
+              <th>Kode</th><th>Daerah</th><th>Indikator</th><th>Sub</th><th>Nilai</th><th>Tahun</th>
+            </tr>
+          </thead>
+          <tbody></tbody>
+        </table>
+      </div>
+    </section>
+
+  </main>
+
+  <footer class="footer muted">
+    Dibuat otomatis • Dashboard MCSP • (Nama — NIM)
+  </footer>
+
+<script src="dashboard.js"></script>
+</body>
+</html>

@@ -1,0 +1,85 @@
+:root{
+  --bg:#f4f7fb;
+  --card:#ffffffcc;
+  --glass-bg: rgba(255,255,255,0.7);
+  --accent:#2563eb; /* biru */
+  --muted:#6b7280;
+  --shadow: 0 6px 18px rgba(16,24,40,0.08);
+  --radius:12px;
+}
+
+/* Reset */
+*{box-sizing:border-box}
+body{
+  margin:0;
+  font-family:Inter, system-ui, Arial;
+  background: linear-gradient(180deg,#f7fbff 0%, var(--bg) 100%);
+  color:#111827;
+  -webkit-font-smoothing:antialiased;
+  -moz-osx-font-smoothing:grayscale;
+}
+
+/* Topbar */
+.topbar{
+  display:flex;
+  justify-content:space-between;
+  align-items:center;
+  padding:18px 28px;
+  gap:16px;
+}
+.brand h1{margin:0;font-size:20px}
+.brand .muted{margin:0;color:var(--muted);font-size:13px}
+
+/* Controls */
+.controls{display:flex;align-items:center;gap:10px}
+.controls select{padding:8px 10px;border-radius:8px;border:1px solid #e6eefc;background:white}
+
+/* Container */
+.container{padding:0 28px 40px}
+
+/* Metrics */
+.metrics{display:flex;gap:16px;flex-wrap:wrap;margin-bottom:20px}
+.metric{width:220px;padding:14px;border-radius:12px;box-shadow:var(--shadow);background:var(--card)}
+.metric .m-title{font-size:13px;color:var(--muted)}
+.metric .m-value{font-size:24px;font-weight:700;color:var(--accent);margin-top:6px}
+
+/* Glass style for cards */
+.card{padding:14px;border-radius:var(--radius);box-shadow:var(--shadow);background:var(--glass-bg);border:1px solid rgba(255,255,255,0.6)}
+.glass{backdrop-filter: blur(6px);}
+
+/* Grid charts */
+.chart-grid{
+  display:grid;
+  grid-template-columns: repeat(auto-fit,minmax(320px,1fr));
+  gap:18px;
+  margin-bottom:22px;
+}
+
+/* canvas styling: make charts smaller (≈50%) visually but responsive */
+.card canvas{
+  width:100% !important;
+  height:260px !important;
+  display:block;
+  margin-top:10px;
+  border-radius:8px;
+  background:#fff;
+  padding:8px;
+}
+
+/* Table preview */
+.table-card{padding:12px 14px}
+.table-wrap{overflow:auto;max-height:260px}
+table{width:100%;border-collapse:collapse}
+thead th{background:#f2f7ff;padding:8px;text-align:left;border-bottom:1px solid #e6eefc}
+tbody td{padding:8px;border-bottom:1px solid #f3f6fb;font-size:13px}
+.small{font-size:12px}
+.muted{color:var(--muted)}
+
+/* Footer */
+.footer{text-align:center;padding:18px 0;color:var(--muted)}
+
+/* responsive adjustments */
+@media (max-width:640px){
+  .metric{width:48%}
+  .topbar{flex-direction:column;align-items:flex-start;gap:12px}
+}
